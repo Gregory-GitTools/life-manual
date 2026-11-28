@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Инструкция жизни</title>
+<meta name="description" content="Режим, питание, интервальное питание, биохакинг, утренние и вечерние практики — с озвучкой.">
+<meta name="theme-color" content="#1b1a3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="core/app.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="#home"><span class="dot"></span>Инструкция жизни</a></header>
+<main id="main"></main>
+<nav class="reader" id="reader"></nav>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- ядро -->
+<script src="core/voice.js"></script>
+<script src="core/reader.js"></script>
+<script src="core/app.js"></script>
+<script src="core/player.js"></script>
+<!-- модули: один файл — одна кнопка меню, порядок здесь = порядок в карусели -->
+<script src="modules/home.js"></script>
+<script src="modules/rezhim.js"></script>
+<script src="modules/pitanie.js"></script>
+<script src="modules/bluda.js"></script>
+<script src="modules/golod.js"></script>
+<script src="modules/bio.js"></script>
+<script src="modules/utro.js"></script>
+<script src="modules/vecher.js"></script>
+<script src="modules/nastroiki.js"></script>
+<!-- меню-карусель собирается из модулей, потом старт -->
+<script src="core/menu.js"></script>
+<script>App.start();</script>
+</body>
+</html>
