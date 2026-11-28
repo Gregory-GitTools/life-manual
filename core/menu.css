@@ -24,3 +24,5 @@ html.drum-open { overflow:hidden; }
 .drum.quiet .dlabel { opacity:0; }
 .dlabel[data-num]::after { content:attr(data-num); margin-left:10px; font-family:Manrope, sans-serif; font-size:17px; font-weight:800;
   color:#b3acd6; font-variant-numeric:tabular-nums; }
+/* номера можно убрать в Настройках */
+html.no-nums .dlabel[data-num]::after { display:none; }

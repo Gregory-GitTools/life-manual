@@ -80,6 +80,27 @@ button:disabled { opacity:.3; cursor:not-allowed; }
 .dish ul, .dish ol { margin:6px 0 0; padding-left:1.3em; }
 .dish h4 { margin:12px 0 0; font-size:.85rem; letter-spacing:1px; text-transform:uppercase; color:var(--dim); }
 
+/* каталог: поиск */
+.search { width:100%; font:inherit; font-weight:700; color:var(--text); background:rgba(255,255,255,.08); border:1px solid var(--line);
+  border-radius:14px; min-height:56px; padding:0 16px; margin:0 0 12px; }
+.search:focus { outline:none; border-color:var(--sun); }
+
+/* меню недели */
+.wk.today { border-color:rgba(255,181,77,.6); }
+.wkl { list-style:none; padding:0; margin:6px 0 4px; }
+.wkl li { display:grid; grid-template-columns:1fr 52px; grid-template-areas:'slot slot' 'name swap'; align-items:center; gap:2px 8px;
+  padding:8px 0; border-bottom:1px dashed var(--line); }
+.wkl li:last-child { border:0; }
+.wkl .slot { grid-area:slot; color:var(--dim); font-size:.85rem; font-weight:800; }
+.wkl .dname { grid-area:name; text-align:left; background:none; border:0; padding:4px 0; font-weight:700; color:var(--text); text-decoration:underline dotted rgba(255,255,255,.3); text-underline-offset:4px; }
+.wkl .dname small { color:var(--dim); font-weight:500; }
+.wkl .swap { grid-area:swap; width:52px; height:52px; border-radius:50%; padding:0; font-size:1.2rem; }
+.buy { list-style:none; padding:0; margin:8px 0; }
+.buy li { padding:6px 0; }
+.buy label { display:flex; gap:12px; align-items:flex-start; cursor:pointer; }
+.buy input { width:26px; height:26px; flex:none; margin-top:2px; accent-color:var(--leaf); }
+.buy input:checked + span { opacity:.45; text-decoration:line-through; }
+
 /* практики */
 .prac .row { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
 .prac .len { color:var(--dim); }

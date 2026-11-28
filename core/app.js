@@ -3,15 +3,19 @@
 //   id, icon, name — адрес, значок и подпись в меню-карусели; tile — подпись плитки на главной;
 //   title, lead — заголовок и подзаголовок раздела; cards — карточки [{h, t, say?, star?}];
 //   view() — своя разметка (иначе заголовок + cards); after() — после показа;
-//   click(b) — нажатие кнопки внутри раздела (вернуть true, если обработано); change(el) — смена поля;
+//   click(b) — нажатие кнопки внутри раздела; change(el) — смена поля; input(el) — ввод в поле (поиск);
 //   reader: false — без нижней читалки.
 const $ = id => document.getElementById(id);
 const App = (() => {
   const mods = [], TEXT = {};
   const LS = (k, v) => v === undefined ? JSON.parse(localStorage.getItem('life-' + k) || 'null') : localStorage.setItem('life-' + k, JSON.stringify(v));
-  const cfg = Object.assign({ wake: '07:00', fs: 19 }, LS('cfg') || {});
-  const fontSize = () => document.documentElement.style.setProperty('--fs', cfg.fs + 'px');
-  fontSize();
+  const cfg = Object.assign({ wake: '07:00', fs: 19, nums: true }, LS('cfg') || {});
+  // настройки, видимые сразу: размер текста, номера у кнопок карусели
+  const applyCfg = () => {
+    document.documentElement.style.setProperty('--fs', cfg.fs + 'px');
+    document.documentElement.classList.toggle('no-nums', !cfg.nums);
+  };
+  applyCfg();
 
   const pad = n => String(n).padStart(2, '0');
   const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return Math.floor(m / 60) + ':' + pad(m % 60); };
@@ -60,6 +64,7 @@ const App = (() => {
     if (current.click) current.click(b, e);
   });
   main.addEventListener('change', e => { if (current.change) current.change(e.target); });
+  main.addEventListener('input', e => { if (current.input) current.input(e.target); });
 
   function start() {
     reader = Reader({
@@ -76,7 +81,7 @@ const App = (() => {
   return {
     mods, TEXT, LS, cfg, pad, hm, toMin, nowMin, plain, doneToday, markDone, toast, card, cards, head, spk, show, start, find,
     add: m => mods.push(m),
-    saveCfg: () => { LS('cfg', cfg); fontSize(); },
+    saveCfg: () => { LS('cfg', cfg); applyCfg(); },
     get current() { return current; },
     get reader() { return reader; },
   };

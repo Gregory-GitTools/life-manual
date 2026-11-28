@@ -38,11 +38,13 @@
           <div class="row">${voices ? `<select id="voiceName">${voices}</select>` : '<span class="note">Русский голос не найден в этом браузере.</span>'}
             <button class="big" id="voiceTest">▶ Проверить</button></div>
           <p class="hint">Голос — встроенный в телефон, работает без интернета. Другие голоса можно добавить в настройках телефона: «Синтез речи».</p></article>
+        <article class="card set"><h3>🎠 Меню-карусель</h3>
+          <div class="row">Номера у кнопок <button class="big switch${App.cfg.nums ? ' on' : ''}" id="nums">${App.cfg.nums ? 'Вкл' : 'Выкл'}</button></div></article>
         <article class="card set"><h3>⏰ Мой день</h3><div class="row">Подъём в <input type="time" id="wake" value="${App.cfg.wake}"></div>
           <p class="hint">По нему считаются время в «Режиме» и подсказка «Сейчас» на главной.</p></article>
         <article class="card set"><h3>🔠 Размер текста</h3><div class="row"><button class="big" data-fs="-1">A−</button><b>${App.cfg.fs}</b><button class="big" data-fs="1">A+</button></div></article>
         <article class="card set"><h3>🧹 Сброс</h3><div class="row"><button class="big" id="reset">Сбросить отметки и таймер</button></div></article>
-        <p class="note">Инструкция жизни · версия 1.1 · не заменяет совет врача.</p>`;
+        <p class="note">Инструкция жизни · версия 1.2 · не заменяет совет врача.</p>`;
     },
     click(b) {
       if (b.id === 'install') {
@@ -51,6 +53,7 @@
       }
       else if (b.id === 'share') share();
       else if (b.id === 'copy') copy();
+      else if (b.id === 'nums') { App.cfg.nums = !App.cfg.nums; App.saveCfg(); App.show(); }
       else if (b.id === 'voiceOn') { Voice.on = !Voice.on; App.show(); }
       else if (b.dataset.rate) { Voice.rate = +b.dataset.rate; App.show(); }
       else if (b.id === 'voiceTest') Voice.say('Привет! Так я буду читать инструкцию.', { force: true });
