@@ -1,4 +1,6 @@
-// Модуль «Главная»: приветствие, «Сейчас» по шаблону дня (modules/rezhim.js), плитки всех разделов.
+// Модуль «Главная»: приветствие, «Сейчас» по шаблону дня (modules/rezhim.js), мысль дня (modules/mudrost.js), плитки всех разделов.
+// мысль дня меняется раз в сутки, по кругу
+const thought = () => App.wisdom[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % App.wisdom.length];
 App.add({
   id: 'home', icon: '🏠', name: 'Главная',
   view() {
@@ -11,6 +13,7 @@ App.add({
       App.card('now', 'Сейчас', `<div class="when">${cur[1]} ${cur[2]}</div>Дальше в <b>${App.hm(w + next[0])}</b> — ${next[2]}.` +
         (pr ? `<div style="margin-top:12px"><button class="primary big" data-go="${pr[0]}">Начать ${pr[1]} практику</button></div>` : ''),
         `Сейчас: ${cur[2]}. Дальше в ${App.hm(w + next[0])} — ${next[2]}.`, 'now') +
+      (App.wisdom ? App.card('thought', '🦉 Мысль дня', App.quote(thought()), 'Мысль дня. ' + App.quoteSay(thought()), 'wis') : '') +
       `<div class="tiles">${tiles}</div>` +
       App.card('about', 'Важно', 'Это общие правила здорового образа жизни, а не лечение. Если есть болезни, беременность или ты принимаешь лекарства — изменения в питании, голодании и добавках обсуди с врачом.');
   },

@@ -155,3 +155,8 @@ select { max-width:100%; }
 .note { color:var(--dim); font-size:.9rem; }
 .dish.no { opacity:.6; }
 .dish .more .chips { margin-top:14px; }
+/* мудрость: цитата, источник, как применить */
+.theme { font-family:Unbounded, sans-serif; font-size:1rem; margin:22px 0 10px; color:var(--sun); }
+.wis blockquote { margin:6px 0 0; font-size:1.1rem; line-height:1.5; font-style:italic; }
+.wis .who { margin:6px 0 0; color:var(--dim); font-size:.9rem; }
+.wis .do { margin:10px 0 0; }
