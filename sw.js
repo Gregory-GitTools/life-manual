@@ -1,8 +1,8 @@
 // Работа без интернета: файлы приложения лежат в кеше. Новая версия — поменять VER.
-const VER = 'life-1.4';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+const VER = 'life-1.5';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'data/channels.js', 'data/zloyecolog.json',
   ...['app.css', 'menu.css', 'voice.js', 'reader.js', 'app.js', 'player.js', 'menu.js'].map(f => 'core/' + f),
-  ...['home', 'mudrost', 'rezhim', 'pitanie', 'bluda', 'nedelya', 'golod', 'bio', 'utro', 'vecher', 'dvizhenie', 'nastroiki'].map(f => `modules/${f}.js`)];
+  ...['home', 'mudrost', 'kanaly', 'rezhim', 'pitanie', 'bluda', 'nedelya', 'golod', 'bio', 'utro', 'vecher', 'dvizhenie', 'nastroiki'].map(f => `modules/${f}.js`)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))));

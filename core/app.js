@@ -2,7 +2,8 @@
 // Модуль = одна кнопка меню = один файл в modules/. Подключается вызовом App.add({...}):
 //   id, icon, name — адрес, значок и подпись в меню-карусели; tile — подпись плитки на главной;
 //   title, lead — заголовок и подзаголовок раздела; cards — карточки [{h, t, say?, star?}];
-//   view() — своя разметка (иначе заголовок + cards); after() — после показа;
+//   view(args) — своя разметка (иначе заголовок + cards); args — части адреса после имени: #kanaly/ch/topic → ['ch','topic'];
+//   after() — после показа; sub() — пункты вложенной карусели меню [{icon, name, href, sub?}];
 //   click(b) — нажатие кнопки внутри раздела; change(el) — смена поля; input(el) — ввод в поле (поиск);
 //   reader: false — без нижней читалки.
 const $ = id => document.getElementById(id);
@@ -47,11 +48,14 @@ const App = (() => {
   let current = null, reader = null;
   const main = $('main');
   const find = id => mods.find(m => m.id === id);
+  let shown = '';
   function show() {
-    const m = find((location.hash || '#home').slice(1)) || mods[0];
-    if (m !== current) { reader.reset(); scrollTo(0, 0); }
-    current = m;
-    main.innerHTML = `<section class="view">${m.view ? m.view() : head(m) + cards(m)}</section>`;
+    const here = location.hash || '#home', [id, ...args] = here.slice(1).split('/').map(decodeURIComponent);
+    const m = find(id) || mods[0];
+    if (m !== current) reader.reset();
+    if (here !== shown) scrollTo(0, 0);
+    current = m; shown = here;
+    main.innerHTML = `<section class="view">${m.view ? m.view(args) : head(m) + cards(m)}</section>`;
     $('reader').hidden = m.reader === false;
     if (m.after) m.after();
   }

@@ -21,8 +21,15 @@ html.drum-open { overflow:hidden; }
 .dlabel { position:absolute; top:50%; right:calc(100% + 16px); transform:translateY(-50%); white-space:nowrap; pointer-events:none;
   color:#f3f0ff; font-family:Unbounded, sans-serif; font-weight:700; font-size:22px; text-shadow:0 0 3px #000, 0 0 6px #000;
   transition:opacity .4s; }
+/* длинная подпись (темы каналов) не выходит за край экрана — переносится на вторую строку */
+.dlabel { width:max-content; max-width:calc(100vw - 112px); white-space:normal; text-align:right; line-height:1.15; }
 .drum.quiet .dlabel { opacity:0; }
 .dlabel[data-num]::after { content:attr(data-num); margin-left:10px; font-family:Manrope, sans-serif; font-size:17px; font-weight:800;
   color:#b3acd6; font-variant-numeric:tabular-nums; }
 /* номера можно убрать в Настройках */
 html.no-nums .dlabel[data-num]::after { display:none; }
+/* вложенные карусели (как в Atlas): прежние уходят вглубь — вправо, меньше, бледнее и размытее; подписи у них скрыты */
+.drum.away { transform:translateX(calc((var(--depth,1)*var(--depth,1)/12 + var(--depth,1)/4) * 64px)) scale(calc(1 - var(--depth,1)*0.14));
+  transform-origin:50% 50%; opacity:calc(0.65 - var(--depth,1)*0.15); filter:blur(calc(var(--depth,1)*0.6px)); }
+.drum.away .dbtn { pointer-events:none; }
+.drum.away .dlabel { opacity:0; }

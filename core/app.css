@@ -160,3 +160,12 @@ select { max-width:100%; }
 .wis blockquote { margin:6px 0 0; font-size:1.1rem; line-height:1.5; font-style:italic; }
 .wis .who { margin:6px 0 0; color:var(--dim); font-size:.9rem; }
 .wis .do { margin:10px 0 0; }
+
+/* каналы: мотивы и повторы */
+.posts { margin:8px 0 12px; padding-left:1.1em; }
+.posts li { margin:0 0 10px; line-height:1.4; }
+.posts a { color:var(--text); }
+.posts .when { color:var(--dim); font-size:.85rem; }
+.posts .when a { color:var(--dim); padding:0 3px; }
+.rep { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(255,181,77,.18); color:var(--sun);
+  font-size:.85rem; font-weight:800; white-space:nowrap; }
