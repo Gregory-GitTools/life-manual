@@ -169,3 +169,12 @@ select { max-width:100%; }
 .posts .when a { color:var(--dim); padding:0 3px; }
 .rep { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(255,181,77,.18); color:var(--sun);
   font-size:.85rem; font-weight:800; white-space:nowrap; }
+
+/* настройки: голоса списком — кружок выбора, имя и что скачано, «Послушать» */
+.voices { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.vrow { display:flex; gap:12px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:14px; cursor:pointer; }
+.vrow input { width:24px; height:24px; flex:none; accent-color:var(--sun); }
+.vtext { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.vtext small { color:var(--dim); font-size:.85rem; }
+.vrow .big { flex:none; padding:0 14px; }
+.btnlink { display:inline-flex; align-items:center; text-decoration:none; border-radius:14px; font-weight:800; }

@@ -1,0 +1,13 @@
+{
+  "name": "life-manual-android",
+  "private": true,
+  "description": "Android-оболочка «Инструкции жизни»: открывает сайт gregory-gittools.github.io/life-manual, обновляется вместе с ним",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2"
+  }
+}
