@@ -153,3 +153,5 @@ select { max-width:100%; }
   border-radius:14px; font-weight:800; box-shadow:0 10px 30px rgba(0,0,0,.4); }
 .toast[hidden] { display:none; }
 .note { color:var(--dim); font-size:.9rem; }
+.dish.no { opacity:.6; }
+.dish .more .chips { margin-top:14px; }

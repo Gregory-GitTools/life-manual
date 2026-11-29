@@ -7,8 +7,14 @@
   const w = Object.assign({ days: null, veg: false, snack: true, buy: {} }, App.LS('week') || {});
   const save = () => App.LS('week', w);
   const dish = id => App.dishes.find(d => d.id === id);
-  const pool = cats => App.dishes.filter(d => cats.includes(d.cat) && (!w.veg || d.veg));
-  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // без 🚫 (если отмечено всё — берём всё, чтобы меню не опустело)
+  const pool = cats => {
+    const all = App.dishes.filter(d => cats.includes(d.cat) && (!w.veg || d.veg)), ok = all.filter(d => !App.likes.no.includes(d.id));
+    return ok.length ? ok : all;
+  };
+  // перемешать; ❤️ любимые чаще оказываются в начале
+  const loved = id => App.likes.love.includes(id);
+  const shuffle = a => a.map(id => [Math.random() * (loved(id) ? 0.4 : 1), id]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const isSoup = id => { const d = dish(id); return d && d.cat === 'Суп' && (d.por || 1) >= 3; };
   // остатки: вчерашний суп на обед
   const leftover = (i, k) => k === 'l' && i > 0 && w.days[i - 1].l === w.days[i].l && isSoup(w.days[i].l);
@@ -35,7 +41,8 @@
     const cats = SLOTS.find(s => s[0] === k)[2], used = new Set(w.days.flatMap(d => Object.values(d)));
     const all = pool(cats).filter(d => d.id !== w.days[i][k]);
     const fresh = all.filter(d => !used.has(d.id));
-    const pick = (fresh.length ? fresh : all)[Math.floor(Math.random() * (fresh.length || all.length))];
+    const from = fresh.length ? fresh : all, fav = from.filter(d => loved(d.id));
+    const src = fav.length && Math.random() < 0.5 ? fav : from, pick = src[Math.floor(Math.random() * src.length)];
     if (!pick) return;
     // меняли суп, который шёл и на завтра, — меняем и завтрашний обед
     const old = w.days[i][k];
@@ -81,7 +88,7 @@
   const today = (new Date().getDay() + 6) % 7;
   const m = {
     id: 'nedelya', icon: '🗓', name: 'Меню недели', tile: 'меню и покупки',
-    lead: 'Меню собирается само из каталога «Блюда». Не нравится блюдо — 🔀. Суп варится сразу на два дня.',
+    lead: 'Меню собирается само из каталога «Блюда». Не нравится блюдо — 🔀. Суп варится сразу на два дня. ❤️ любимые блюда попадаются чаще, 🚫 — никогда (ставятся в рецепте).',
     view() {
       if (!w.days || w.days.some(d => SLOTS.some(([k]) => !dish(d[k])))) build();
       const top = `<article class="card set"><div class="row" style="margin:0">

@@ -1,5 +1,6 @@
 // Модуль «Блюда»: каталог рецептов по правилам тарелки — разделы, поиск, фильтры; рецепт раскрывается нажатием.
 // Каталог общий: App.dishes — его берёт «Меню недели» (modules/nedelya.js).
+// ❤️ «люблю» и 🚫 «не предлагать» — App.likes: меню недели чаще ставит любимые и не ставит отмеченные.
 (() => {
   // id — постоянный ключ (на него ссылается меню недели), cat — раздел, time — минут, p — белка на порцию (примерно),
   // por — порций (если не одна), veg — без мяса и рыбы, ing — [продукт, сколько] (без «сколько» — то, что обычно есть дома), st — шаги
@@ -152,9 +153,11 @@
       st: ['Банан заранее нарежь и заморозь.', 'Пробей блендером с пастой до кремовой массы.'] },
   ];
   App.dishes = DISHES;
+  const like = Object.assign({ love: [], no: [] }, App.LS('likes') || {});
+  App.likes = like;
 
   const CATS = ['Все', 'Завтрак', 'Суп', 'Основное', 'Салат', 'Перекус', 'Десерт'];
-  const TAGS = [['fast', '⚡ до 15 мин', d => d.time <= 15], ['veg', '🌱 без мяса', d => d.veg], ['prot', '💪 белок 25+', d => d.p >= 25]];
+  const TAGS = [['fast', '⚡ до 15 мин', d => d.time <= 15], ['veg', '🌱 без мяса', d => d.veg], ['prot', '💪 белок 25+', d => d.p >= 25], ['love', '❤️ любимые', d => like.love.includes(d.id)]];
   const f = { cat: 'Все', tags: [], q: '' };
   let openId = null;   // раскрыть это блюдо после перехода (из меню недели)
 
@@ -168,10 +171,12 @@
     box.innerHTML = ds.map(d => {
       const id = 'dish-' + d.id, por = d.por ? `, на ${d.por} порции` : '';
       App.TEXT[id] = `${d.name}. ${d.cat}, ${d.time} минут${por}, белка на порцию около ${d.p} грамм. Нужно: ${d.ing.map(([n, q]) => q ? n + ' ' + q : n).join(', ')}. Как готовить: ${d.st.join(' ')}`;
-      return `<article class="card dish${d.id === openId ? ' open' : ''}" id="${id}" data-tap>${App.spk(id)}
-        <h3>${d.icon} ${d.name}</h3><div class="meta">${d.cat} · ⏱ ${d.time} мин · белок ≈ ${d.p} г${d.por ? ` · ${d.por} порц.` : ''}${d.veg ? ' · 🌱' : ''}</div>
+      const love = like.love.includes(d.id), no = like.no.includes(d.id);
+      return `<article class="card dish${d.id === openId ? ' open' : ''}${no ? ' no' : ''}" id="${id}" data-tap>${App.spk(id)}
+        <h3>${love ? '❤️ ' : ''}${d.icon} ${d.name}</h3><div class="meta">${d.cat} · ⏱ ${d.time} мин · белок ≈ ${d.p} г${d.por ? ` · ${d.por} порц.` : ''}${d.veg ? ' · 🌱' : ''}${no ? ' · 🚫 не предлагать' : ''}</div>
         <div class="more"><h4>Нужно</h4><ul>${d.ing.map(i => `<li>${ingText(i)}</li>`).join('')}</ul>
-        <h4>Готовим</h4><ol>${d.st.map(x => `<li>${x}</li>`).join('')}</ol></div></article>`;
+        <h4>Готовим</h4><ol>${d.st.map(x => `<li>${x}</li>`).join('')}</ol>
+        <div class="chips"><button class="chip${love ? ' on' : ''}" data-love="${d.id}">❤️ люблю</button><button class="chip${no ? ' on' : ''}" data-no="${d.id}">🚫 не предлагать</button></div></div></article>`;
     }).join('');
   }
   const chips = () => CATS.map(c => `<button class="chip${c === f.cat ? ' on' : ''}" data-cat="${c}">${c}</button>`).join('') +
@@ -179,7 +184,7 @@
 
   const m = {
     id: 'bluda', icon: '🥗', name: 'Блюда', tile: DISHES.length + ' рецептов',
-    lead: 'Каталог блюд по правилам тарелки. Ищи по названию или продукту, нажми на блюдо — откроется рецепт.',
+    lead: 'Каталог блюд по правилам тарелки. Ищи по названию или продукту, нажми на блюдо — откроется рецепт. В рецепте можно поставить ❤️ или 🚫 — меню недели это учтёт.',
     view: () => App.head(m) + `<input class="search" id="dishQ" type="search" placeholder="🔍 Блюдо или продукт: курица, творог…" value="${f.q}">
       <div class="chips" id="dishChips">${chips()}</div><p class="note" id="dishCount"></p><div id="dishList"></div>`,
     after() {
@@ -189,6 +194,15 @@
     click(b) {
       if (b.dataset.cat) f.cat = b.dataset.cat;
       else if (b.dataset.tag) { const t = b.dataset.tag; f.tags = f.tags.includes(t) ? f.tags.filter(x => x !== t) : [...f.tags, t]; }
+      else if (b.dataset.love || b.dataset.no) {
+        // ❤️ и 🚫 взаимоисключающие; рецепт остаётся открытым
+        const [k, other] = b.dataset.love ? ['love', 'no'] : ['no', 'love'], id = b.dataset[k];
+        like[k] = like[k].includes(id) ? like[k].filter(x => x !== id) : [...like[k], id];
+        like[other] = like[other].filter(x => x !== id);
+        App.LS('likes', like); openId = id; list(); openId = null;
+        App.toast(like[k].includes(id) ? (k === 'love' ? '❤️ Буду чаще ставить в меню' : '🚫 Не буду ставить в меню') : 'Отметка снята');
+        return;
+      }
       else { if (b.classList.contains('dish')) b.classList.toggle('open'); return; }
       App.reader.reset(); $('dishChips').innerHTML = chips(); list();
     },
