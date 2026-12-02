@@ -85,7 +85,7 @@
           <p class="hint">По нему считаются время в «Режиме» и подсказка «Сейчас» на главной.</p></article>
         <article class="card set"><h3>🔠 Размер текста</h3><div class="row"><button class="big" data-fs="-1">A−</button><b>${App.cfg.fs}</b><button class="big" data-fs="1">A+</button></div></article>
         <article class="card set"><h3>🧹 Сброс</h3><div class="row"><button class="big" id="reset">Сбросить отметки и таймер</button></div></article>
-        <p class="note">Инструкция жизни · версия 1.6 · не заменяет совет врача.</p>`;
+        <p class="note">Инструкция жизни · версия 1.7 · не заменяет совет врача.</p>`;
     },
     click(b) {
       if (b.id === 'install') {

@@ -1,5 +1,5 @@
 // Работа без интернета: файлы приложения лежат в кеше. Новая версия — поменять VER.
-const VER = 'life-1.6';
+const VER = 'life-1.7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'data/channels.js', 'data/zloyecolog.json',
   ...['app.css', 'menu.css', 'piper.js', 'voice.js', 'reader.js', 'app.js', 'player.js', 'menu.js'].map(f => 'core/' + f),
   ...['home', 'mudrost', 'kanaly', 'rezhim', 'pitanie', 'bluda', 'nedelya', 'golod', 'bio', 'utro', 'vecher', 'dvizhenie', 'nastroiki'].map(f => `modules/${f}.js`)];
